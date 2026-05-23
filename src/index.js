@@ -1,13 +1,23 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
 import App from './App';
+import { Auth0Provider } from "@auth0/auth0-react";
+import { AppProvider } from './Context';
+
 import reportWebVitals from './reportWebVitals';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <Auth0Provider
+      domain="dev-2qyynj57huni1c5p.us.auth0.com"
+      clientId="3cMKjALvklJyESLkdKfrydbKVmiIW0M6"
+      authorizationParams={{ redirect_uri: window.location.origin }}
+    >
+      <AppProvider>
+        <App />
+      </AppProvider>
+    </Auth0Provider>
   </React.StrictMode>
 );
 

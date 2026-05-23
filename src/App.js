@@ -1,25 +1,31 @@
-import logo from './logo.svg';
-import './App.css';
+import Nav from './comp/nav'
+import Home from './comp/home'
+import Shop from './comp/shop'
+import About from './comp/about'
+import Contact from './comp/contact'
+import Cart from './comp/cart'
+import Search from './comp/search'
+import ProtectedRoute from './ProtectedRoute';
+import { BrowserRouter, Routes, Route } from "react-router-dom"
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    <BrowserRouter>
+      <div className="app-container">
+        <Nav />
+        <div className="main-content">
+          <Routes>
+            <Route path="/" element={<Home />} /> {/* Home page route */}
+            <Route path="/shop" element={<Shop />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
+            <Route path="/search" element={<Search />} />
+          </Routes>
+        </div>
+      </div>
+    </BrowserRouter>
+  )
 }
 
-export default App;
+export default App
